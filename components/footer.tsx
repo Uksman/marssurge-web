@@ -9,7 +9,7 @@ const footerLinks = {
     { label: "Features", href: "#features" },
     { label: "Tokenomics", href: "#tokenomics" },
     { label: "Roadmap", href: "#roadmap" },
-    { label: "Download App", href: "#" },
+    { label: "Download App", href: "/#download" },
   ],
   resources: [
     { label: "Whitepaper", href: "/whitepaper" },

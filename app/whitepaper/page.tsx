@@ -1,12 +1,22 @@
-import { Navigation } from "@/components/navigation"
-import { Footer } from "@/components/footer"
-import { FileText, Shield, Rocket, Users, Coins, TrendingUp, Target, AlertTriangle } from "lucide-react"
-import type { Metadata } from "next"
+import { Navigation } from "@/components/navigation";
+import { Footer } from "@/components/footer";
+import {
+  FileText,
+  Shield,
+  Rocket,
+  Users,
+  Coins,
+  TrendingUp,
+  Target,
+  AlertTriangle,
+} from "lucide-react";
+import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Whitepaper | Marssurge Network",
-  description: "Read the official Marssurge Network whitepaper. Learn about $MAG tokenomics, hyper-deflationary mining protocol, whale tracking, and our roadmap to the moon.",
-}
+  description:
+    "Read the official Marssurge Network whitepaper. Learn about $MAG tokenomics, hyper-deflationary mining protocol, whale tracking, and our roadmap to the moon.",
+};
 
 const sections = [
   {
@@ -17,7 +27,7 @@ const sections = [
 
 Unlike traditional "click-to-mine" applications that offer inflationary tokens with no utility, Marsurge combines a hyper-deflationary mining protocol with real-time Whale Tracking tools and skill-based gaming.
 
-Built on a scalable, high-performance blockchain infrastructure, Marsurge aims to empower the everyday user with institutional-grade market data while rewarding them with $MAG—a scarce, utility-driven asset.`
+Built on a scalable, high-performance blockchain infrastructure, Marsurge aims to empower the everyday user with institutional-grade market data while rewarding them with $MAG—a scarce, utility-driven asset.`,
   },
   {
     id: "introduction",
@@ -35,7 +45,7 @@ Marsurge redefines mobile participation through Proof of Active Participation (P
 
 • **Market Intelligence:** Access to "Whale" movements.
 • **Skill Gaming:** Skill-based rewards.
-• **Education:** Quizzes and news.`
+• **Education:** Quizzes and news.`,
   },
   {
     id: "features",
@@ -51,7 +61,7 @@ The core utility. Aggregates on-chain data to provide alerts on massive wallet m
 Arcade integration. Model evolved from Play-to-Earn (P2E) into Skill-to-Earn.
 
 ### 3.4 Learn-to-Earn
-Curated News feed and Daily Quizzes. Rewards for correct answers to incentivize education.`
+Curated News feed and Daily Quizzes. Rewards for correct answers to incentivize education.`,
   },
   {
     id: "tokenomics",
@@ -69,7 +79,7 @@ Curated News feed and Daily Quizzes. Rewards for correct answers to incentivize 
 | Community Mining | 70% | 3,500,000 $MAG |
 | Marketing & Partners | 12% | 600,000 $MAG |
 | Development Team | 10% | 500,000 $MAG |
-| Liquidity & Treasury | 8% | 400,000 $MAG |`
+| Liquidity & Treasury | 8% | 400,000 $MAG |`,
   },
   {
     id: "roadmap",
@@ -105,34 +115,36 @@ Curated News feed and Daily Quizzes. Rewards for correct answers to incentivize 
 ### Phase 6: Ecosystem Maturity (2027+)
 • Tier 1 CEX Listings
 • Marsurge DAO Governance
-• Institutional API Tools`
+• Institutional API Tools`,
   },
   {
     id: "disclaimer",
     title: "6. Disclaimer",
     icon: AlertTriangle,
-    content: `This Whitepaper is for informational purposes only and does not constitute financial advice. Cryptocurrency investments carry inherent risks. The $MAG token is a utility token designed for the Marsurge ecosystem, not a security instrument.`
+    content: `This Whitepaper is for informational purposes only and does not constitute financial advice. Cryptocurrency investments carry inherent risks. The $MAG token is a utility token designed for the Marsurge ecosystem, not a security instrument.`,
   },
-]
+];
 
 function parseContent(content: string) {
-  const lines = content.split('\n')
-  const elements: React.ReactNode[] = []
-  let tableRows: string[][] = []
-  let inTable = false
-  
+  const lines = content.split("\n");
+  const elements: React.ReactNode[] = [];
+  let tableRows: string[][] = [];
+  let inTable = false;
+
   lines.forEach((line, index) => {
     // Table detection
-    if (line.startsWith('|')) {
+    if (line.startsWith("|")) {
       if (!inTable) {
-        inTable = true
-        tableRows = []
+        inTable = true;
+        tableRows = [];
       }
-      const cells = line.split('|').filter(cell => cell.trim() !== '' && !cell.includes('---'))
-      if (cells.length > 0 && !line.includes('---')) {
-        tableRows.push(cells.map(c => c.trim()))
+      const cells = line
+        .split("|")
+        .filter((cell) => cell.trim() !== "" && !cell.includes("---"));
+      if (cells.length > 0 && !line.includes("---")) {
+        tableRows.push(cells.map((c) => c.trim()));
       }
-      return
+      return;
     } else if (inTable) {
       // End of table, render it
       elements.push(
@@ -141,7 +153,9 @@ function parseContent(content: string) {
             <thead>
               <tr>
                 {tableRows[0]?.map((header, i) => (
-                  <th key={i} className="text-left px-4 py-3 text-[#FF6536] font-semibold border-b border-zinc-700 bg-zinc-800/50">
+                  <th
+                    key={i}
+                    className="text-left px-4 py-3 text-[#FF6536] font-semibold border-b border-zinc-700 bg-zinc-800/50">
                     {header}
                   </th>
                 ))}
@@ -149,7 +163,9 @@ function parseContent(content: string) {
             </thead>
             <tbody>
               {tableRows.slice(1).map((row, rowIndex) => (
-                <tr key={rowIndex} className="border-b border-zinc-800 hover:bg-zinc-800/30 transition-colors">
+                <tr
+                  key={rowIndex}
+                  className="border-b border-zinc-800 hover:bg-zinc-800/30 transition-colors">
                   {row.map((cell, cellIndex) => (
                     <td key={cellIndex} className="px-4 py-3 text-zinc-300">
                       {cell}
@@ -159,69 +175,78 @@ function parseContent(content: string) {
               ))}
             </tbody>
           </table>
-        </div>
-      )
-      tableRows = []
-      inTable = false
+        </div>,
+      );
+      tableRows = [];
+      inTable = false;
     }
-    
+
     // H3 headers
-    if (line.startsWith('### ')) {
+    if (line.startsWith("### ")) {
       elements.push(
-        <h3 key={index} className="text-lg font-semibold text-foreground mt-6 mb-3">
-          {line.replace('### ', '')}
-        </h3>
-      )
-      return
+        <h3
+          key={index}
+          className="text-lg font-semibold text-foreground mt-6 mb-3">
+          {line.replace("### ", "")}
+        </h3>,
+      );
+      return;
     }
-    
+
     // Bold text with **
-    if (line.includes('**')) {
-      const parts = line.split(/\*\*(.*?)\*\*/g)
+    if (line.includes("**")) {
+      const parts = line.split(/\*\*(.*?)\*\*/g);
       elements.push(
         <p key={index} className="text-muted-foreground mb-2">
-          {parts.map((part, i) => 
-            i % 2 === 1 ? <strong key={i} className="text-foreground">{part}</strong> : part
+          {parts.map((part, i) =>
+            i % 2 === 1 ? (
+              <strong key={i} className="text-foreground">
+                {part}
+              </strong>
+            ) : (
+              part
+            ),
           )}
-        </p>
-      )
-      return
+        </p>,
+      );
+      return;
     }
-    
+
     // Bullet points
-    if (line.startsWith('• ')) {
+    if (line.startsWith("• ")) {
       elements.push(
-        <li key={index} className="text-zinc-400 ml-4 mb-1.5 list-none flex items-start gap-2">
+        <li
+          key={index}
+          className="text-zinc-400 ml-4 mb-1.5 list-none flex items-start gap-2">
           <span className="text-[#FF6536] mt-1.5">&#8226;</span>
-          <span>{line.replace('• ', '')}</span>
-        </li>
-      )
-      return
+          <span>{line.replace("• ", "")}</span>
+        </li>,
+      );
+      return;
     }
-    
+
     // Empty lines
-    if (line.trim() === '') {
-      elements.push(<div key={index} className="h-3" />)
-      return
+    if (line.trim() === "") {
+      elements.push(<div key={index} className="h-3" />);
+      return;
     }
-    
+
     // Regular paragraphs
     elements.push(
       <p key={index} className="text-muted-foreground mb-3 leading-relaxed">
         {line}
-      </p>
-    )
-  })
-  
-  return elements
+      </p>,
+    );
+  });
+
+  return elements;
 }
 
 export default function WhitepaperPage() {
   return (
     <main className="min-h-screen bg-background overflow-x-hidden">
-      
       <Navigation />
-      
+
       {/* Hero */}
       <section className="relative pt-32 pb-16">
         <div className="container mx-auto px-4">
@@ -231,29 +256,33 @@ export default function WhitepaperPage() {
               v1.0 • December 2025
             </div>
             <h1 className="text-4xl md:text-6xl font-bold text-foreground mb-6 text-balance">
-              <span className="text-[#FF6536] neon-text">MARSSURGE</span> NETWORK
-              <br />WHITEPAPER
+              <span className="text-[#FF6536] neon-text">MARSSURGE</span>{" "}
+              NETWORK
+              <br />
+              WHITEPAPER
             </h1>
             <p className="text-lg text-zinc-400 max-w-2xl mx-auto">
-              A comprehensive guide to the Marssurge ecosystem, tokenomics, and our mission to revolutionize mobile crypto earning.
+              A comprehensive guide to the Marssurge ecosystem, tokenomics, and
+              our mission to revolutionize mobile crypto earning.
             </p>
           </div>
         </div>
       </section>
-      
+
       {/* Table of Contents */}
       <section className="relative pb-16">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto">
             <div className="glass-panel p-6 md:p-8 rounded-2xl">
-              <h2 className="text-xl font-semibold text-foreground mb-6">Table of Contents</h2>
+              <h2 className="text-xl font-semibold text-foreground mb-6">
+                Table of Contents
+              </h2>
               <nav className="grid md:grid-cols-2 gap-3">
                 {sections.map((section) => (
                   <a
                     key={section.id}
                     href={`#${section.id}`}
-                    className="flex items-center gap-3 px-4 py-3 rounded-xl bg-zinc-800/30 hover:bg-zinc-800/60 border border-zinc-700/30 hover:border-[#FF6536]/30 transition-all group"
-                  >
+                    className="flex items-center gap-3 px-4 py-3 rounded-xl bg-zinc-800/30 hover:bg-zinc-800/60 border border-zinc-700/30 hover:border-[#FF6536]/30 transition-all group">
                     <section.icon className="w-5 h-5 text-[#FF6536]" />
                     <span className="text-muted-foreground group-hover:text-foreground transition-colors">
                       {section.title}
@@ -265,7 +294,7 @@ export default function WhitepaperPage() {
           </div>
         </div>
       </section>
-      
+
       {/* Content Sections */}
       <section className="relative pb-24">
         <div className="container mx-auto px-4">
@@ -274,8 +303,7 @@ export default function WhitepaperPage() {
               <article
                 key={section.id}
                 id={section.id}
-                className="glass-panel p-6 md:p-10 rounded-2xl scroll-mt-24"
-              >
+                className="glass-panel p-6 md:p-10 rounded-2xl scroll-mt-24">
                 <div className="flex items-center gap-4 mb-6">
                   <div className="w-12 h-12 rounded-xl bg-[#FF6536]/10 border border-[#FF6536]/30 flex items-center justify-center">
                     <section.icon className="w-6 h-6 text-[#FF6536]" />
@@ -292,8 +320,8 @@ export default function WhitepaperPage() {
           </div>
         </div>
       </section>
-      
+
       <Footer />
     </main>
-  )
+  );
 }

@@ -75,7 +75,7 @@ export function Navigation() {
               className="bg-[#FF6536] hover:bg-[#D64A1F] text-[#18181b] font-semibold"
               asChild
             >
-              <a href="https://play.google.com/store/apps/details?id=com.marssurge.app" target="_blank" rel="noopener noreferrer">
+              <a href="/#download">
                 <Download className="w-4 h-4 mr-2" />
                 Download App
               </a>
@@ -121,7 +121,7 @@ export function Navigation() {
                     className="bg-[#FF6536] hover:bg-[#D64A1F] text-[#18181b] font-semibold"
                     asChild
                   >
-                    <a href="https://play.google.com/store/apps/details?id=com.marssurge.app" target="_blank" rel="noopener noreferrer">
+                    <a href="/#download" onClick={() => setIsMobileMenuOpen(false)}>
                       <Download className="w-4 h-4 mr-2" />
                       Download App
                     </a>
