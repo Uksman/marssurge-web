@@ -97,22 +97,22 @@ Curated News feed and Daily Quizzes. Rewards for correct answers to incentivize 
 • In-App Non-custodial Wallet
 • 50,000 Active Miners Target
 
-### Phase 3: Utility Integration (Q4 2026)
-• Whale Tracking Beta
+### Phase 3: Utility Integration (Q1 2027)
 • GameFi Mini-games Launch
 • KYC Compliance
 
-### Phase 4: TGE & DEX Launch (Q1 2027)
+### Phase 4: TGE & DEX Launch (Q4 2027)
 • $MAG Token Generation
 • DEX Listing
+• AI-Powered Whale Tracking Beta
 • Withdrawals Open
 
-### Phase 5: Global Expansion (Q3 2027)
+### Phase 5: Global Expansion (Q1 2028)
 • Tier 2 CEX Listings (MEXC, Gate)
 • CoinGecko & CoinMarketCap Listings
 • Ecosystem Partnerships
 
-### Phase 6: Ecosystem Maturity (2027+)
+### Phase 6: Ecosystem Maturity (Q3 2028)
 • Tier 1 CEX Listings
 • Marsurge DAO Governance
 • Institutional API Tools`,

@@ -44,11 +44,10 @@ const roadmapPhases = [
   {
     phase: "Phase 3",
     title: "Utility Integration",
-    quarter: "Q4 2026",
+    quarter: "Q1 2027",
     status: "upcoming",
     icon: Target,
     items: [
-      { text: "Whale Tracking Beta", completed: false },
       { text: "GameFi Mini-games Launch", completed: false },
       { text: "KYC Compliance", completed: false },
       { text: "Community Expansion", completed: false },
@@ -57,12 +56,13 @@ const roadmapPhases = [
   {
     phase: "Phase 4",
     title: "TGE & DEX Launch",
-    quarter: "Q1 2027",
+    quarter: "Q4 2027",
     status: "upcoming",
     icon: Gem,
     items: [
       { text: "$MAG Token Generation Event", completed: false },
       { text: "DEX Listing", completed: false },
+      { text: "AI-Powered Whale Tracking Beta", completed: false },
       { text: "Withdrawals Open", completed: false },
       { text: "Trading Goes Live", completed: false },
     ],
@@ -70,7 +70,7 @@ const roadmapPhases = [
   {
     phase: "Phase 5",
     title: "Global Expansion",
-    quarter: "Q3 2027",
+    quarter: "Q1 2028",
     status: "upcoming",
     icon: Globe,
     items: [
@@ -83,7 +83,7 @@ const roadmapPhases = [
   {
     phase: "Phase 6",
     title: "Ecosystem Maturity",
-    quarter: "2027+",
+    quarter: "Q3 2028",
     status: "upcoming",
     icon: Crown,
     items: [
